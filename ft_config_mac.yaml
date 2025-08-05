@@ -1,0 +1,36 @@
+unsloth:
+  model_name: "microsoft/DialoGPT-small"
+  max_seq_length: 512
+  dtype: null
+  load_in_4bit: false
+
+lora:
+  r: 8
+  target_modules: ["c_attn", "c_proj"]
+  lora_alpha: 16
+  lora_dropout: 0.1
+  bias: "none"
+  use_gradient_checkpointing: false
+  random_state: 42
+  use_rslora: false
+  loftq_config: null
+
+training:
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 2
+  warmup_steps: 5
+  max_steps: 1
+  learning_rate: 2e-4
+  logging_steps: 2
+  optim: "adamw_torch"
+  weight_decay: 0.01
+  lr_scheduler_type: "linear"
+  seed: 42
+  output_dir: "ft_checkpoints_mac"
+  report_to: null
+
+inference:
+  max_new_tokens: 64
+  use_cache: true
+  temperature: 1.0
+  min_p: 0.1 

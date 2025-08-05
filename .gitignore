@@ -1,0 +1,6 @@
+*.csv
+*__pycache__*
+*.ipynb
+*.log
+*ft*model*/
+ft_checkpoints*
